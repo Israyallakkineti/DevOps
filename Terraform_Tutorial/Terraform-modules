@@ -1,0 +1,872 @@
+										TERRAFORM
+									_______________________
+
+WHAT IS TERRAFORM : TERRAFORM IS A INFFRASTRATURE AS CODE (LAC) TOOL THET ALLOWS YOU BUILD CHANGE AND VESION INFRASTRATURE SAFELY AND EFFICIENTLY. CREATED BY HASHICORP ANS WIRTTEN IN THE GO PROGRAMMING LANGUAGES. INFRASTRACTURE AS CODE IS THE PROCESS OS MANAGING INFRASTRACTURE IN A FILE OR FILES, RATHER THAN MANUVALLY CONFIGURING RESOURCES IN A USER INTERFACE (UI).
+* HERE RESOURCES ARE NOTHING BUT VIRTUAL MACHINE, ELASTIC IP SECURITY GRUOPS, NETWORK INTERFACES. TERRAFORM CODE IS WRITTEN IN THE HARSHICORP CONFIGURATION LANGUGAGE (HCL) IN THE FILE WITH EXTENSION IT.
+*TERRAFORM PROVIDER PROVIDS (AWS,GCP,AZURE,DIGITAL OCEAN AND OPEN STACK ETC...) AND AUTOMATES THE CREATION OF THOSE REASONS AT THE TIME OF APPLY. [FULL CO-OPRATIVE WITH JSON].
+
+									COMPONENTS OF TERRAFORM
+								_____________________________________
+
+1. PROVIDERS :TERRAFORM RELIES ON PLUGINS CALLED "PROVIDERS" TO INTERACT WITH CLOUD PROVIDERS, SAAS PROVIDERS AND OTHER APIS.
+2. RESOURCES : RESOURCES ARE THE MOST IMPORTATANT ELAMNT IN THE TERRAFORM KANGUAGE. EACH RESOURCES BLOCK DESCRIBES ONE OR MORE INFRASTARCTURE OBJECTS, SUCH AS VIRTUAL NETWORKS, COMPUTE INSTANCES, OR HIGHER-LEVEL COMPONENTS SUCH AS DNS RECORD.
+3. VARIABLES : USING VARIABLES IN TERRAFORM CONFIGURATION MAKES OUR DEPLOYMENT MORE DYNAMIC. A SEPARATE FILE WITH NAME "VARIABLES.TF" NEEDS TO BE CREATE IN THE WORKING DIRECTORY TO STORE ALL VARIABLES FOR OUR USED IN MAIN.TF CONFIGURATION FILE.
+4. STATEFILE : THIS IS NOT A CONFIGURATION MANAGEMENT, AFTER THE DEPLOYMENT IS FINISHED TERRAFORM CREATES A STATE FILE TO KEEP TRACK OF CURRENT STATE OF THE INFRASTRACTURE. IT WILL USE THIS FILE TO COMPARE WHEN YOU DEPLOY/DESTROY RESOURCES, IN OTHER WORDS IT COMPARES "CURRENT STATE" WITH "DESIRED STATE" USING THIS FILE. A FILE NAME WITH A NAME OF "TERRAFORM.TSSTATE" WILL BE CREATED IN YOUR WORKING DIRECTORY. [STATEFILE IS A TO RECORD THE INFORMATION.] 
+5. PROVISIONERS : PROVISIONERS PROVIDE THE ABILITY TO RUN ADDTIONAL STEPS OR TASKS WHEN A RESOURCE IS CREATED OR DESTROYED. THIS IS NNOT A REPLACEMENT FOR CONFIHURATION MANAGEMENT TOOL.
+6. BACKEND : TERRAFORM SUPPOTRS KUBERNETES, HASHICORP SINSUL AND HIIP THIS GUIDE FOCUSES ON AMAZON S3, WHICH IS AN OPTIMAL BACKEND SOLUTION FOR MOST AWS USERS.
+7. MODULES : ROOT MODULE TERRAFORM RUN IN, AND WHICH IS ALWAYS AT THE TOP OF THE CONFIGURATION, CHILD A DIRECTORY THAT CONTAINS TERRAFORM CONFIG THAT CAN USED BY OTHER CONFIG AND LOCAL MODULES THAT CAN BE CALLED ABY ANOTHER MODULE,AND CAN DEFINED IN THE LOCAL TERRAFORM CONFIGURATION.
+8. DATA SOURCE : ALLOW YOU TO FETCH INFORMATION FROM YOUR CLOUD PROVIDER AND USE IT WITHIN YOUR CONFIGURATION.
+9. SERVICE PRINCIPALS : A TERRFORM SERVICES PRINCIPAL FOR AWS IS AN IDENTITY THAT ALLOWS AUTOMATED SYSTEMS TO ACCESS AWS RESOURCES. IT CAN BE USED FOR SCRIPTS, APPS AND CI/CD PLATFORMS.
+
+
+
+
+HOW TO INSTALLATION PROCESS : WE NEED WINDOWS INSTALLATION AWS CLI AND TERRAFORM CLI ] EXTENSION FILES .....> YOU CAN GO VS/CODE AWS CONFIGURE 
+
+[NOW YOU CAN,ACCESS KEY FOR THE AWS CONSOLE] -SEARCH IAM -USER -NAME OF THE USER -Provide user access to the AWS Management Console -optional (CLICK) -I want to create an IAM user {CLICK]- CUSTOME PASSWORD -NEXT -ATTACHED POLICIES -AMAZONEC2FULLACCESS -NEXT -CREATE USER - CLICK THE USER NAME -ACCESS KEY -OTHER -DESCRIPTION [NOT MENTION] -READY TO ACCESS & SECRETE KEY.
+
+VISUAL STUDIO CODE (VSC) : WE CAN GO TO VS -EXTENTIONS -SERCH -HASHICORP TERRAFORM -INSTALL THE TERRAFORM.  [ NOTE : VS OR LOCAL INSTANCE CREATE SAME THINKS ]
+
+LOCAL INSTANCE (CMD) : LAUNCH INSTANCE - sudo apt-get update - sudo install terraform - aws configure -access key and security key -region add -mkdir terraform -cd -ls -vi -terraform-basic.tf -your code add -init, validate, frm, plan and apply -apply-auto-approve and terraform destroy.
+
+VS/CODE USING METHOD : GOTO VS -TACK NEW FILE -EXAMPLE.TF -ADD CODE -aws configure -access key and security key -region -init, validate, frm, plan and apply -apply-auto-approve and terraform destroy -------> NOW INSTANCE IS READY FOR THE VS/CODE.
+
+								NEW ONE-THING IS THERE :------->
+
+GitHub Codespaces is a cloud-based development environment that lets you edit code in your browser without installing software on your computer. You can use it for short tasks like reviewing a pull request or long-term projects.
+
+ 2 CPU and 4 GB RAM
+
+*Features :---
+
+1) Configure: Customize your development environment with your choice of tools, languages, and utilities. 
+2) Repeat: Create a repeatable configuration for all users of your project. 
+3) Access: Access your workspace from any computer with an internet connection. 
+4) Choose virtual machines: Select from a range of virtual machines, including different types of storage and RAM.
+5) Automatic deletion: Inactive codespaces are automatically deleted after a set period. 
+
+								SET-UP GITHUB CODESPACE :----
+
+GOTO -GITHUB -CREATE NEW REPO; - GOTO CODESPACE CLICK IT -SEARCH FOR THIS TYPE OF FOLLOW THE STEP - > dev container configuration files (click it) -modify your active configuration (click) - search for terraform tflint and TFgrunt devcontainers (verification click it) -ok -keep default (click it) - a new file is added.- THERE IS NOT INSTALL AWS AND TERRAFORM VERSIONS-  AND ADD ADDITIONAL THINKS  - > dev container configuration files (click it)- modify your active configuration (click) -SEARCH FOR aws cli devcontainers (click it) -ok -keep default -> rebuild container -rebuild click it set up the rebuild - rebuils is completed....!
+
+ GO TO AWS DASHBORD -THERE IS 2 TYEPS OF ACCESS KEY IS READY GOTO SECURITY CREDENTIAL -ACCESS AND SECURITY KEYS IS ADD - NOW - COME TO CODESPACE :--
+
+(1) aws configure -access key paste and security key paste -region us-east-2 -json (format).
+(2) install hcl (codespace) ---> harshicorp language ( hcl ) features is there if you write a code suggestion tack a below.  
+
+
+
+
+
+   									PROVIDER BASIC CODE :---
+								    ____________________________
+
+provider "aws" {
+    region ="us-east-2"    # set your desired AWS region" 
+
+      }
+      resource "aws_instance" "example" {
+        ami             = "ami-0604f27d956d83a4d"  # specify an appropriate AMI ID
+        instance_type   = "t2.micro"
+        subnet_id = "subnet-0fdeb82f191ee8c2a"      # default subnet 
+        key_name = "ubuntu"           # key-pair is important
+        tags = {
+        Name ="example-instance"	# instance name is 
+           }
+        }
+
+
+
+(A) In your terminal, navigate to the directory containing your Terraform configuration files and run: TERRAFORM INIT
+	This command initializes the Terraform working directory, downloading any necessary provider plugins.
+
+(B) The terraform fmt command formats Terraform configuration files into a standard style and format. It can be used to check and rewrite Terraform files : TERRAFORM FRM
+
+(C) The terraform validate command checks that Terraform configuration files are syntactically correct and use attributes and values correctly. It can help prevent misconfigurations that could lead to wasted time, inefficiency, and higher costs. : TERRAFORM VALIDATE
+
+(D) used to preview the changes Terraform will make to your infrastructure before actually applying them : TERRAFORM PLAN
+
+(E) Run the following command to create the AWS resources defined in your Terraform configuration: TERRAFORM APPLY
+	Terraform will display a plan of the changes it's going to make. Review the plan and type "yes" when prompted to apply it.
+
+(F) refreshing the instance is defined in your terraform configuration : TERRAFORM APPLY -AUtO - APPROVE 
+
+(G) If you want to remove the resources created by Terraform, you can use the following command: TERRAFORM DESTROY
+	Be cautious when using terraform destroy as it will delete resources as specified in your Terraform configuration.
+
+(H) used to provide human reable output from a state or plane file [ where your location ] : TERRAFORM SHOW 
+(I) where your path in side terraform used for the Command : tree
+
+
+								MULTIPLE REGIONS :-----
+
+provider "aws" {
+  alias = "us-east-1"
+  region = "us-east-1"
+}
+
+provider "aws" {
+  alias = "us-west-2"
+  region = "us-west-2"
+}
+
+resource "aws_instance" "example" {
+  ami = "ami-0123456789abcdef0"
+  instance_type = "t2.micro"
+  provider = "aws.us-east-1"
+}
+
+resource "aws_instance" "example2" {
+  ami = "ami-0123456789abcdef0"
+  instance_type = "t2.micro"
+  provider = "aws.us-west-2"
+}
+
+
+
+
+						MULTIPLE PROVIDERS :----
+
+In the providers.tf file, define the AWS and Azure providers. For example:
+
+
+provider "aws" {
+  region = "us-east-1"
+}
+
+provider "azurerm" {
+  subscription_id = "your-azure-subscription-id"
+  client_id = "your-azure-client-id"
+  client_secret = "your-azure-client-secret"
+  tenant_id = "your-azure-tenant-id"
+}
+
+
+In your other Terraform configuration files, you can then use the aws and azurerm providers to create resources in AWS and Azure, respectively,
+
+
+resource "aws_instance" "example" {
+  ami = "ami-0123456789abcdef0"
+  instance_type = "t2.micro"
+}
+
+resource "azurerm_virtual_machine" "example" {
+  name = "example-vm"
+  location = "eastus"
+  size = "Standard_A1"
+}
+
+
+
+	
+	PROVIDER :--						EX:-----MODULES <----------
+
+						|	
+provider "aws" {				|
+  region = "us-east-2"				|
+}						|
+						|
+resources "aws_instance" "example" {		|
+    ami = var.ami_value				|
+    instance_type = var.instance_type_value	|
+    subnet_id = var.subnet_id_value		|
+}						|
+						|
+						|
+						|
+
+
+### TERRAFORM.TFVARS [CREATE FOR THE INSTANCES]
+
+ami_value = "ami-0cb91c7de36eed2cb"
+instance_type_value = "t2.micro"
+subnet_id_value = "subnet-0c8fa1e27729856e8"
+
+
+####### VARIABLES FIR THE INSTANCES [VARIABLE.TF]
+
+variable "ami_value" {
+  description = " value for the ami"
+}
+
+variable "instance_type_value" {
+  description = " value for instance_type"
+}
+variable "subnet_id_value" {
+  description = "value for the subnet_id" 
+}
+
+#### output for the instance IP/A file name [outouts.tf]
+
+output "public_ip-address" {
+value = aws_instance.exmaple.public_ip
+}
+
+
+provider "aws" {
+    region = var.region
+}
+resource "aws_instance" "web5" {
+    ami = var.ami
+    instance_type = var.instance_type
+    
+    tags = {
+      Name = var.name[0]
+    }
+}
+resource "aws_s3_bucket" "testbkt" {
+    bucket = "mytftestbkt"
+    
+    tags = {
+        Name = var.name[1]
+    }
+}
+resource "aws_instance" "instance" { 
+    ami = var.ami
+    instance_type = var.instance_type
+
+    tags = {
+    Name = var.name[2]
+    }
+}
+
+
+### IF HAVE CREATE A MODULES IN INSTANCE 
+
+providers "aws" {
+    region = "us-east-2"
+}
+
+modules "ec2_instance" {
+    source = "./modules/ec2_instance"
+    ami_value = "ami-0cb91c7de36eed2cb"
+    instance_type_value = "t2.micro"
+    subnet_id_value ="subnet-0c8fa1e27729856e8"
+}
+
+
+NOTE : IF HAVE CREATE A MODUELS, THERE IS NO INTERACT BY THE TERRAFORM.TFVARS [VARS FILES IS NO MORE] AND TO CREATE MULTIPLE RESOURECES FOR THE MULTIPLE INSTANCES.
+
+
+
+WHAT IS STATEFILE : THIS IS NOT A CONFIGURATION MANAGEMENT, AFTER THE DEPLOYMENT IS FINISHED TERRAFORM CREATES A STATE FILE TO KEEP TRACK OF CURRENT STATE OF THE INFRASTRACTURE. IT WILL USE THIS FILE TO COMPARE WHEN YOU DEPLOY/DESTROY RESOURCES, IN OTHER WORDS IT COMPARES "CURRENT STATE" WITH "DESIRED STATE" USING THIS FILE. A FILE NAME WITH A NAME OF "TERRAFORM.TSSTATE" WILL BE CREATED IN YOUR WORKING DIRECTORY. [STATEFILE IS A TO RECORD THE INFORMATION.]
+
+
+
+Terraform state files are a key part of managing infrastructure as code, but they can have issues with security and corruption. 
+Advantages 
+1) Track infrastructure: Keep track of infrastructure state, changes, and configurations
+2) Collaborate: Enable collaboration across teams and projects
+3) Recover from disasters: Support disaster recovery and replication
+4) Manage resources: Manage resources across cloud providers, on-premises infrastructure, and third-party services
+Disadvantages 
+5) Security risks: Sensitive information may be exposed
+6) Corruption: Files may become corrupted
+7) Lock issues: Lock issues may occur
+8) Accidental deletion: Accidental deletion can make it difficult to manage and modify resources
+
+Statefile can fix the [dis Adv] Drawbags also :-
+
+Store the state file remotely
+Use appropriate commands to manage the state file
+Encrypt the state file
+Back up the state file
+Implement robust security and version control processes
+Minimize conflicts through effective locking processes
+Terraform is an open-source infrastructure as code software tool created by HashiCorp. It allows users to define and provision data center infrastructure using HashiCorp Configuration Language (HCL) or JSON.
+
+
+provider "aws" { 
+    region = "us-east-2"
+}
+
+resource "aws_instance" "israyal" {
+  instance_type = "t2.micro"
+  ami = "ami-0cb91c7de36eed2cb"
+  subnet_id = "subnet-0cc217677bc87c339"
+}
+
+resource "aws_s3_bucket" "s3_bucket" {
+    bucket = "israyal-s3-demo-xyz"
+}
+
+
+BACKEND PROVIDING A S3 [backend.tf]
+
+Supported backends 
+Amazon DynamoDB
+HashiCorp Consul
+Local file locks
+AWS S3
+Google Cloud Storage (GCS)
+Azure Blob Storage
+Unlocking the state
+You can use the force-unlock command to manually unlock the state. This will not modify your infrastructure.
+ 
+
+terraform {
+  backend "s3" {
+    bucket = "israyal-s3-demo-abc"
+    region = "us-east-2"
+    key = "israyal/terraform.tfstate"
+    dynamodb_table = "terraform_lock"			<-----[backend running the statefile]
+  }
+}
+
+
+					LOCKING MECHANISM IN TERRAFORM :------
+
+Terraform state locking mechanism prevents multiple users or processes from accessing the same state file at once. This helps to avoid conflicts and data corruption. 
+How it works :--
+
+Terraform automatically locks the state file when a write operation is performed
+The lock is released when the operation completes
+If someone tries to make changes while the state is locked, Terraform will block the change
+
+Benefits :---
+
+Data integrity: Ensures that only one user or process can modify the state at a time
+Concurrency control: Allows multiple team members to work on the same project simultaneously
+Error reduction: Minimizes the chances of errors resulting from concurrent updates
+Supported backends 
+Amazon DynamoDB
+HashiCorp Consul
+Local file locks
+AWS S3
+Google Cloud Storage (GCS)
+Azure Blob Storage
+Unlocking the state
+You can use the force-unlock command to manually unlock the state. This will not modify your infrastructure.
+
+
+
+provider "aws" { 
+    region = "us-east-2"
+}
+
+resource "aws_instance" "israyal" {
+  instance_type = "t2.micro"
+  ami = "ami-0cb91c7de36eed2cb"
+  subnet_id = "subnet-0cc217677bc87c339"
+}
+
+resource "aws_s3_bucket" "s3_bucket" {
+    bucket = "exmaple-s3-demo-xyz"
+}
+
+resource "aws_dynamodb_table" "terraform_lock" {					<----[lock]
+    name = "terraform-lock"
+    billing_mode = "PAY_PER_REQUEST"
+    hash_key = "LockID"
+
+    attribute {
+        name = "LockID"
+        type = "S"
+      
+    }
+
+}
+
+
+
+
+Terraform Variable Example :--
+
+Default (GPT-3.5)
+
+User
+Terraform variable examples
+
+ChatGPT
+Certainly! Here are some examples of how you can define and use variables in Terraform:
+
+Basic Variable Definition:
+
+Copy code
+variable "instance_type" {
+  description = "The type of EC2 instance to launch"
+  type        = string
+  default     = "t2.micro"
+}
+Using Variables in a Resource Block:
+
+
+Copy code
+resource "aws_instance" "example" {
+  ami           = "ami-0c55b159cbfafe1f0"
+  instance_type = var.instance_type
+}
+Variable Interpolation:
+You can interpolate variables in strings or other expressions.
+
+Copy code
+tags = {
+  Name = "web-server-${var.environment}"
+}
+List Variables:
+Define a list of values as a variable.
+
+
+Copy code
+variable "availability_zones" {
+  type    = list(string)
+  default = ["us-east-1a", "us-east-1b"]
+}
+Map Variables:
+Define a map variable for key-value pairs.
+
+
+Copy code
+variable "tags" {
+  type = map(string)
+  default = {
+    Name = "my-instance"
+    Environment = "development"
+  }
+}
+Conditional Variables:
+You can define variables with conditional values.
+
+
+Copy code
+variable "enable_monitoring" {
+  type    = bool
+  default = true
+}
+
+
+These are just a few examples. Terraform supports various types of variables, including strings, numbers, booleans, lists, maps, and complex types. You can use these variables in your resources, modules, and other configurations to make your infrastructure code more flexible and reusable.
+
+
+
+
+provider "aws" {
+    region = "us-east-2"
+}
+resource "aws_instance" "web" {
+    ami = "ami-0dbc3d7bc646e8516"
+    instance_type = "t2.micro"
+    
+    tags = {
+      Name = "helloworld"
+    }
+}
+resource "aws_s3_bucket" "testbkt" {
+    bucket = "mytftestbkt"
+    
+    tags = {
+        Name = "my bucket"
+    }
+}
+resource "aws_instance" "instance" { 
+    ami = "ami-0dbc3d7bc646e8516"
+    instance_type = "t2.micro"
+
+    tags = {
+    Name = "instance"
+    }
+}
+
+
+
+
+
+
+
+
+A Terraform provisioner is a built-in mechanism that executes scripts or commands on a local or remote machine. Provisioners are used to configure and customize resources after they are created.
+ 
+Use cases 
+Initializing databases
+Installing software
+Configuring instances
+Performing post-deployment setup
+Copying data to newly created resources
+Upgrading modules
+Types of provisioners
+Local-exec: Runs commands or scripts on the machine where Terraform is executed 
+Remote-exec: Runs commands or scripts on a remote resource over SSH or WinRM 
+File: Copies a directory to a remote machine 
+
+
+
+folder name and main.tf ]-------------->
+
+provider "aws" {
+  region = "us-east-2"
+}
+
+variable "ami" {
+  description = "this is AMI for the instance"
+}
+
+variable "instance_type" {
+  description = "this is the instance type, for exmaple: t2.micro"
+}
+
+resource "ams_instance" "exmaple" {
+  ami =var.ami
+  instance_type = var.instance_type
+}
+
+
+(terraform.tfvars) : ----------------------------->
+
+ami = "ami-0cb91c7de36eed2cb"
+instance_type = "t2.micro"
+
+
+another folder modules and instances:-------->
+
+
+provider "aws" {
+  region = "us-east-2"
+}
+
+variable "ami" {
+    description = "value"
+  
+}
+
+variable "instance_type" {
+  description = "value"
+}
+
+module "ec2_instance" {
+  source = "./modules/ec2_instance"
+  ami = var.ami
+  instance_type = var.instance_type
+}
+
+
+terraform init, validate, plan and apply
+
+NOW THE CHANGE FOR THE INSTANCE_TYPE WITH THE INSTANCE
+
+( stage.tfvars file name ) :---
+
+ami = "ami-0cb91c7de36eed2cb"
+instance_type = "t2.medium"
+
+
+run : terraform apply -var-file=stage.tfvars
+   
+next will be change the " t2.micro instance-type with the t2.medium "       [ not working like this thinks ] about you good knowledge
+
+ALL CLEAR THE FILE PERMINENTLY IS THERE (main.tf, module folder and terraform.tfvars ) have it.
+
+NOW FILE IS CREATE WORKKSPACE FOR THE A NEW FILE NAME IS DEV :--- if you any doubt [ terraform workspace -h (history) ].
+
+terraform workspace new dev [tree : folder name is terraform.tfstate.d inside that means dev]
+
+execute : terraform workspace new stage | inside the create folders [dev, prod and stage]
+ 	  terraform workspace new prod  |
+
+workspace is create by the Commands and switch to the workspace is called dev :--
+
+terraform workpace select dev [switch to the terraform and terraform show ] we look dev floder - 
+
+terraform.tfvars  -----> dhanillo undi -next step cheyalli 
+
+[ init, plan and apply the next -step ] tree 
+
+NOW YOU CAN terraform.tfstate create for the each environment {dev}
+
+ex :----
+
+main.tf
+modules
+    ec2 instance
+	main.tf
+
+terraform.tfstate.d
+	-dev
+	  terraform.tfstate  ---create for the new file .tfstate.d
+  prod		|	---WILL NOT IMPACT PRODUCTION AND STAGE ALSO
+  stage		|
+terraform.tfvars
+
+
+
+SWITCH TO STAGE : terraform workspace select stage 
+
+ami = "ami-0cb91c7de36eed2cb"
+instance_type = "t2.medium"
+
+and terraform.tfvars is modifying  to the t2.meduim
+
+init, plan and apply now change to the instance_type t2.medium as well as 
+
+
+NOW YOU CAN terraform.tfstate create for the each environment {stage}
+
+
+NOW YOU CAN CREATE THE PRODUCTION {prod}
+
+terraform destroy add the code :
+
+
+provider "aws" {
+  region = "us-east-2"
+}
+
+variable "ami" {
+  description = "value"
+}
+
+variable "instance_type" {
+  description = "value"
+  type = map(string)
+
+  default = {
+    "dev" = "t2.micro"
+    "stage" = "t2.medium"
+    "prod" = "t2.xlarge"
+  }
+}
+
+module "ec2_instance" {
+  source = "./modules/ec2_instance"
+  ami = var.ami
+  instance_type = lookup(var.instance_type, terraform.workspace, "t2.micro")
+}
+
+
+
+terraform workspace select prod 
+
+init, plan and apply [ now create the t2,xlarge instance ].
+
+
+
+
+
+7. TERRAFORM VAULT INTERGRATION | SECRETS MANAGMENT :-------------->
+
+
+LUANCH THE INSTANCE -NAME -UBUNTU SERVER -KEYPAIR NAME - LAUNH THE INSTANCE.
+
+(1) Install gpg :--
+
+sudo apt update && sudo apt install gpg
+
+(2) Download the signing key to a new keyring
+
+wget -O- https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
+
+(3) Add the HashiCorp repo:---
+
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
+
+(5) FINALLY, INSTALL THE VAULT :-----------
+
+sudo apt install vault
+
+(6) To start Vault, you can use the following command:
+
+vault server -dev -dev-listen-address="0.0.0.0:8200"
+
+(7) SECOND---INSTANCE SAME  INSTANCE FOR SAME IP/A :---
+
+(8) sudo su
+
+(9) vault server -dev -dev-listen-address="0.0.0.0:8200"
+
+(10) go to the instance security-groups and -edit inbound rules -add rules -custom TCP -8200 -0.0.0./0 -save rules.
+
+(11) PU/IP/A tack a copy and :8200 now the vault is open --- THE NEXT 
+
+(12) root tocken copy and login the vault -- vault is ready 
+
+
+					--------> THE STEP BY-STEP IS READY TO THE VAULT :--------->
+				____________________________________________________________________________
+
+
+Different types of secrets that you create hashi crop ex: --- you want store a Kubernetes secret, TLS based Kubernetes secret then you can use Kubernetes secret engine and to configure it you have to provider your Kubernetes cluster details so that you can integrate your Kubernetes cluster or let's say you want to store a regular key value pair what is it like username and password so you can just use this particular thing is called "KV SECRET ENGINE". KV stands for key value pair
+
+KV path is a basically mount so you have installed thi hashicorp vault is installed on your ec2 instances, now you are creating a username and password here where will hash vault store these things so it needs a "MOUNT". it as secret itself it will use particular path to mount or to store the all the information related to the user and password that you are creating.
+AND why hashi vault is very popular because does the "ENCRYPTION" as soon as your enter these details here the key value pair username and password even at the mount or even your instance it will only store the encryption information, and DECRYPTED Information available with hasicrop you don't have to details it is very much about the secrets management solution.  
+
+enable new engine -click on KV -path use KV - Enable Engine -create secret -path for the secret [test-secret] -secret data [username] -password [Israyal@123] -save it. {nobody uses in your secret key value but, your the ROOT user so you have access to it but if want to access it through terraform or if you want to access it through ansible they don't have access and how can you grant access for terraform or ansible basically you need to create a role inside your hashi corp vault it is very similar the concept of IAM role in general when an extrenal entity or any other resource want to access resource or particular things in your AWS account what will do you will create an IAM role and for the IAM role will grant the policies exactly same here you can consider access IAM role and you can consider policy as your IAM policy }
+
+ACCESS : is there lot of options just click it -mostly uses for the AppRole which is very similar to IAM role :------>
+
+AppRole: AppRole based authendication so i will use terraform and ansible or anything and i will authenticate terraform or ansible using this AppRole mechanism.
+so that purpose what you need to do cannot create any role to the user interface is one of the drawback or some reasons there don't support through the user interface so what you need to do cli [command line interface ]
+
+Create an AppRole: We need to create policy first,  click the AppRole -Enable method 
+
+go to instance for first instance : 
+
+1)
+listener "tcp" {
+  address       = "0.0.0.0:8200"
+  tls_cert_file = "/path/to/tls.crt"
+  tls_key_file  = "/path/to/tls.key"
+}
+
+
+2) export VAULT_ADDR='https://127.0.0.1:8200'
+
+listener "tcp" {
+  address     = "127.0.0.1:8200"
+  tls_disable = 1
+}
+
+4) export VAULT_ADDR='http://127.0.0.1:8200'
+
+
+5) 
+
+vault policy write terraform - <<EOF
+path "*" {
+  capabilities = ["list", "read"]
+}
+
+path "secrets/data/*" {
+  capabilities = ["create", "read", "update", "delete", "list"]
+}
+
+path "kv/data/*" {
+  capabilities = ["create", "read", "update", "delete", "list"]
+}
+
+
+path "secret/data/*" {
+  capabilities = ["create", "read", "update", "delete", "list"]
+}
+
+path "auth/token/create" {
+capabilities = ["create", "read", "update", "list"]
+}
+EOF
+
+successful: terraform :::--- granting this policy access to all of these particular MOUNT points or the path.
+
+go to vault : terraform has access to secret folder terraform has access to the KV folder or the KV path but there is no role create we have just created the policy we IAM policy now we need to created IAM role. 
+
+vault write auth/approle/role/terraform \
+    secret_id_ttl=10m \
+    token_num_uses=10 \
+    token_ttl=20m \
+    token_max_ttl=30m \
+    secret_id_num_uses=40 \
+    token_policies=terraform
+
+(A) Generate Role ID: You can retrieve the Role ID using the Vault CLI:------->
+
+vault read auth/approle/role/terraform/role-id
+
+it so this is the role ID we can get this information from the AWS UI but unfortunately lots of CLI and then you have this. Save the Role ID for use in your Terraform configuration.
+
+(B) Generate Secret ID: To generate a Secret ID, you can use the following command: --------->
+
+vault write -f auth/approle/role/terraform/secret-id
+
+This command generates a Secret ID and provides it in the response. Save the Secret ID securely, as it will be used for Terraform authentication
+ 
+[ i got my security ID and Access ID ] ----> { it is very sensitive don't share any one your Access key and security key }
+
+these things in the terraform and we can authenticate with hasicrop and we can retrieve the secrets and writing the code we can go to visual studio write a code.
+ 
+
+if have any doubt going to the : https://registry.terraform.io/providers/hashicorp/vault/latest/docs  ---> data source - vault_kv_secret_v2 tack it the last syntax copy paste is you don't know about the secret just know what is what but you can modifying the code .
+
+
+
+provider "aws" {
+  region = "us-east-2"
+}
+
+provider "vault" {
+  address = "http://3.145.16.60:8200/"                # your vault IP mention it
+  skip_child_token = true
+
+  auth_login {
+    path = "auth/approle/login"
+
+    parameters = {
+      role_id = "<>"					---------> we have create role ID
+      secret_id = "<>"					----------> we have create secret ID also
+    }
+  }
+}
+
+data "vault_kv_secret_v2" "example" {
+  mount = "kv" // change it according to your mount
+  name  = "test-secret" // change it according to your secret
+}
+
+resource "aws_instance" "my_instance" {
+  ami           = "ami-0cb91c7de36eed2cb"
+  instance_type = "t2.micro"
+
+  tags = {
+    Secret = data.vault_kv_secret_v2.example.data["foo"]      # am mentioned username 
+  }
+}
+
+
+
+
+>>>>>>>>>>>>>> # we have create multiple resources for the terraform and we have mention by the s3 buckets and etc..........!!
+
+resource "aws_s3_bucket" "name" {
+    bucket = data.vault_kv_secret_v2.example.data["foo"]     # as same mentioned username also
+  
+}
+
+
+
+8. terraform migration :
+
+WHY IS THIS RESOURCE CONFIGURATION SO BIG ? WHY IS THE AWS RESOURCE CONFIGURATION SO USE BECAUSE WHEN YOU AKS TERRAFORM IMPORT, TT IMPORTS ALL THE BLOCKSOR YOU KNOW ALL THE FIELDS THAT YOU HAVE WHEN YOU CREATE AN EC2 INSTANCES , ALL THE THINKS THAT YOU HAVE EVEN ONCE THE INSTANCE IS CREATED, IF YOU WANT OR NOT BUT TERAFORM TO GIVE REQUIRED FIELDA PLUS OPTIONAL FIELDS IN TERRAFORM WILL GENERATED ALL THINKS LIKE, SECURITIS, IPS, KEY_NAME, MONITORING, HOST_ID, ZONES AND REGIONS EVERYTHING TERRAFORM WILL BE GENERATED.
+
+IMP :---terraform migrate to everything to terraform and there is already some hundreds of resources some s3 bucket, VPC configuration, ec2 instances and RDS now how can you get all of those things manually into main.tf and provider.tf, variable.tf all the files it will take ages for you so...>this way you can reduce the time.< ----- important method.
+
+
+provider "aws" {		| it will try to get the entire resource configuration too this particular resource 
+  region = "us-east-2"		| now this resource haven't created now what i will do is will come here 
+}
+
+import {
+  id = "i-03a122806963000c3"
+
+  to = aws_instance.exmaple
+}
+
+
+terraform init
+GENERETE THE FILE : terraform plan -generate-config-out=generated_resource.tf   	>>>>>>>> [.tf will have every think relate to the ec2 instances created by a terraform]  
+
+the next step delete the import code and add the generate.tf code copy and paste it, then next step will create by the Command
+
+
+terraform import aws_instance.example i-03a122806963000c3 [instance ID]  ----> this is create statefile for all the information that is available in this particular resource
+
+terraform plan and apply
+
+
+
+
+B. what is drift detection : how do yo identify drift detection with terraform there are two type in one, is terraform refresh is a command which allows you to refresh the state file so..
+the problem would be you can execute terraform refresh but would you set up cron job to verify that terraform refresh is verifying is there is any changes in the state file every 1 minute and 2 minutes and 1 day also now terraform refresh that okay there is some change it will update the state file verify the output of terraform refresh send out of some notifications is there any drift detected terraform refresh but this is the terraform is not fully endorsed by terraform itself there is also deprecation going on in future.
+
+
+drift detection divided into two parts one is configure IAM policies if you are an AWS 
+AUDIT LOGS : Terraform audit logs record information about actions performed on infrastructure as code. They can be used to ensure compliance, identify security issues, and improve software delivery.
+
+
+
+
+
+
+
+
+
+
+
+
+
+

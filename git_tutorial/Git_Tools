@@ -1,0 +1,266 @@
+								WHAT IS GIT :----
+
+Git is a distributed version control system that tracks changes in files and allows developers to collaborate efficiently on projects, enabling them to revert to older versions and manage code effectively. 
+
+Here's a more detailed explanation:---------
+
+Version Control:
+Git is a tool that keeps track of changes made to files over time, allowing developers to see the history of their projects and revert to previous versions if needed.
+ 
+Distributed:
+Unlike older centralized systems, Git is distributed, meaning every developer has a full copy of the project's history locally. This allows for offline work and faster operations like committing, branching, merging, and comparing versions. 
+
+Collaboration:
+Git facilitates collaboration by allowing multiple developers to work on the same project simultaneously, with Git managing the merging of changes efficiently. 
+
+Branching and Merging:
+---------------------------
+
+Git's branching and merging capabilities are key to its power, allowing developers to create separate branches for new features or bug fixes, work on them independently, and then merge them back into the main codebase.
+ 
+Popularity:
+Git is the most widely used version control system in the world, used by developers in almost every industry. 
+
+Repository:
+A Git repository is a folder where Git stores the history of a project, including all the files and their versions.
+ 
+Commits:
+A commit is a snapshot of the project's files at a particular point in time, representing a specific version of the code. 
+
+GitHub and GitLab:
+While Git is the tool, platforms like GitHub and GitLab provide hosting for Git repositories, making collaboration and project management even easier.
+
+ls .git :---
+
+HEAD: A reference to the current branch.
+config: Configuration settings for the repository.
+description: A brief description of the repository (used by GitWeb).
+objects: Directory to store all the objects (blobs, trees, commits).
+refs: Directory to store pointers to commit objects for branches and tags.
+
+git init :-- Git, a widely used version control system, allows developers to track changes in their code and collaborate efficiently. One of the first commands you will encounter when starting with Git is git init. This command is fundamental for creating a new Git repository, setting the stage for version control. In this article, we will explore what git init does, why it is important, and how to use it effectively.
+
+git add : -- The `git add` command is used to add changes in your working directory to the staging area. The staging area, also known as the index, is where you prepare a snapshot of your project’s current state before committing it to the repository.
+
+git add . :-- git . means present working directory t0 the staging area. 
+
+git commit :-- This command is important for recording changes to a repository and forms the backbone of version control. In this article, we will explore what Git commit is, how it works, and best practices for using it effectively.
+
+git status :-- Git is a powerful version control system that helps you to manage code changes and collaborate efficiently. One of the fundamental commands in Git is git status, which provides important information about the current state of your working directory and staging area. This article will explain the git status command, its output, and how to use it to effectively manage your Git workflow.
+
+
+ hostnamectl set-hostname git			--> login git name 
+    2  exit					--> logout and sudo su - [type here ]
+    3  ls					--> list checking
+    4  mkdir projects				--> create directory
+    5  cd projects/				--> change directory
+    6  ls					--> list
+    7  touch israyal.txt			--> create file
+    8  git status				--> check the status [git status]
+    9  ls
+   10  git status				--> status checks
+   11  git add israyal.txt			--> add the current state file
+   12  ls
+   13  git status				--> status new file add
+   14  git commit -m "first name"		--> change the repository
+   15  git config --global user.email "israyal@gmail.com"	--> add user.main
+   16  git config --global user.name "Israyal"			--> add user.name
+   17  git commit -m "first name"				--> change the repo
+   18  git status						--> new commit change the repo
+   19  vi israyal.txt						--> write the code lines wise
+   20  git status						--> if you see i file 3 lines add [modified]
+   21  cat israyal.txt						--> modifications [3 lines of code]
+   22  git add .						--> present working dir
+   23  git status						--> modified : Israyal.txt
+   25  git restore --staged israyal.txt				--> restore the working directory
+   26  git status						--> modified : Israyal.txt  [red line is there]
+   27  git add israyal.txt					--> add the restore staged file name
+   28  git status						--> modified : Israyal.txt  [green line]
+   29  git commit -m "second-stage"				--> second-stage 1 file changed, 3 insertions(+)
+   30  git log							--> check the history
+   31  rm -rf israyal.txt					--> delete the file
+   32  git status						--> see the delete file
+   33  git add .						
+   34  git commit -m "first name "				--> commit
+   35  git log							--> first name1 file changed, 3 deletions(-)delete mode 100644 projects/israyal.txt
+   36  git reset de777133e916fa2c5fa36f1e6201ebc47669e4f1	--> delete the log files
+   37  git log							--> deleted
+   38  git status						--> file deleted for the status
+   39  git restore israyal.txt					--> will be deleted for the file and restore the file
+   40  git status						--> restore deleted
+   41  git log							--> one file is there
+   42  git add .						--> 
+   43  git status
+   44  touch username-Israyal					--> create another file
+   45  git add .		
+   47  git status						--> check status renamed for the file
+   48  ls			
+   49  rm -rf israyal.txt			
+   50  git status
+   51  ls
+   52  touch hero-king.txt					--> create another file
+   53  git add .
+   54  git status						--> check status renamed for the file
+   55  git stash						--> deleted for the all stash means delete all about the files and folders.
+
+
+Branching and Merging:
+---------------------------
+
+Git's branching and merging capabilities are key to its power, allowing developers to create separate branches for new features or bug fixes, work on them independently, and then merge them back into the main codebase.
+
+   56  git branch						--> which branch am there you see command [ master / main branch ]
+   57  git branch <branch name> master 				--> create new branch name is [ git branch Israyal_branch master ]  
+   58  git checkout Israyal 					--> shift to the Israyal branch for the new name ex [* Israyal]<--this is branch name [2 branches is th	
+   59  touch new_israyal_file.txt				--> create new file to the already create new branch 
+   60  git status 						--> is you see the new branch name & it create new file untracked file,
+   61  git add Israyal_branch 				--> Track the file & new branch created 
+   62  git commit -m "there is added new branch"		--> 
+   63  git branch 						--> which branch are you there now until switch to the another branch 
+   64  git checkout master 					-->  we can until switch to the another branch [ now switch to the master branch will be there]
+   65  git branch 						--> switch to the master branch
+   66  ls 				--> we can create the new file is no there because the branch name changed by the files is no more
+
+   [ it is available of the Israyal_branch is there create file but, this is my latest version of code this is my true coler new version i want this to be use my develop            	end to user SO I WANT I NEED TO DO MERGE IT ]
+
+WHAT IS GIT MERGING :----------
+------------------------------------- 
+Git, merging refers to combining the changes from one branch into another. This is typically done after developers have been working on different parts of a project in separate branches, and they need to integrate those changes back into the main or primary branch. When merging, Git attempts to find a common base commit between the branches and creates a new merge commit that combines the changes. 
+Here's a more detailed explanation:
+Combining Changes:
+Merging brings together the code changes and history of one branch into another, allowing developers to integrate features, bug fixes, and other changes made in separate branches. 
+Merge Commit:
+When a merge occurs, Git creates a new commit called a "merge commit". This commit serves as a record of where the branches diverged and were combined. 
+
+___________________________________________________________________________________________________________________________________________________________________________
+
+Fast-Forward Merge:-----------
+If the current branch is a direct descendant of the branch being merged, Git can perform a "fast-forward" merge. This simply updates the current branch's pointer to the latest commit on the incoming branch without creating a new merge commit. 
+
+ 
+   67  git merge Israyal_branch   [this merge name FAST-FORWARD MERGE] --> if you merge branch will be another branch files to there in involvement of the files. 
+   68  ls 							--> it was still keep it *master branch but they show all files is there Because merge to the branches.
+___________________________________________________________________________________________________________________________________________________________________________
+
+Three-Way Merge:-----------
+When the branches are not directly related (meaning there isn't a linear path between them), Git performs a "three-way merge." This involves comparing the current branch, the branch being merged, and their common ancestor to determine the best way to combine the changes. 
+ 
+
+   69  mkdir three-way-merge 					--> create new directory
+   70  cd three-way-merge  					--> change Directory
+   71  touch example.txt 					--> create new file
+   72  echo "HELLOW_ WORLD" > example.txt			--> write the some code   NEXT [git add example.txt]
+   73  git config --global user.name Israyal			--> user name 
+   74  git config --global user.gmail israyal@gmail.com		--> add the mail user 
+   75  git commit -m "intial commit with example.txt"		--> commit the file     [commit id come 1st one]
+   76  git branch 						--> check the branch [*master]
+   77  git checkout -b siva_branch 				--> switch to new branch 
+   78  ls 							--> check the files
+   79  echo "this is code" > example1.txt 			--> create another file
+   80  ls 							--> two files are there 
+   81  git add example1.txt 					--> stage the file 
+   82  git commit -m "another file add"				--> commit the file [commit id as there 2nd one]
+   83  git checkout master 					--> master branch going throw
+   84  ls 	[is one file are there example.txt]		--> check the files
+   85  echo "MASTER" > master.txt				-->
+   86  git add master.txt					-->
+   87  git commit -m "MASTER commit"				-->
+   88  git branch 						--> *master branch is there
+   89  git merge siva_branch 					--> [merge made by the 'ort' stratagy.] -->  now there are come to some massage of the branch.
+   90  git log 		[THIS IS CALLED (THREE-WAY MERGE)]      --> "the commit id will create the we can merge the two commits now output create 3rd commit ID"
+  ___________________________________________________________________________________________________________________________________________________________________________
+
+Conflict Resolution:-----------
+Sometimes, merges can result in conflicts, especially when the same files or sections of code have been modified in different ways on the branches being merged. In these cases, Git will mark the affected files and stop the merge process, allowing the developer to manually resolve the conflicts before completing the merge.
+
+
+
+   91  mkdir conflict_example					--> create directory 
+   92  cd conflict_example					--> change directory
+   93  ls 							--> list the files
+   94  touch example.txt 					--> create new file
+   95  echo "HELLOW_ WORLD" > example.txt			--> write the some code 
+   96  git add example.txt					--> add the stage
+   97  git config --global user.name Israyal			--> user name 
+   98  git config --global user.gmail israyal@gmail.com		--> add the mail user 
+   99  git commit -m "intial commit with example.txt"		--> commit the file     [commit id ]
+  100  git branch 						--> master branch
+  101  git checkout -b siva_branch 				--> new branch is added
+  102  ls 							--> one file is there [example.txt]
+  103  git branch 						--> siva branch are running
+  104  ls 							--> same example.txt file running
+  105  git status 						-->
+  106  cat example.txt [ HELLOW_ WORLD ]			-->
+  107  echo "change & add the code siva_branch" >> example.txt	--> 
+  108  cat example.txt [HELLOW_ WORLD, change & add the code siva_branch ]  --> add the two lines of the code
+  109  git status 						--> modified for the example.txt
+  110  git add example.txt					--> stage the file
+  111  git checkout master 					--> switch the master
+  112  ls [example.txt]						--> file is there
+  113  cat example.txt [HELLOW_ WORLD]				--> only one line is there it means {now change in the line 2 in the master branch how ?} 
+  114  echo "change & add the code main branch" >> example.txt  --> add the new file [line 2] NOW THE SAME MASTER / SIVA BRANCH ARE SAME CODE IS THERE.
+  115  git add example.txt					--> stage added
+  116  git commit -m "Update example.txt in main branch"	--> commited
+  117  git branch 						--> master branch is there 
+  118  git merge siva_branch 					--> NOW SEE AUTO-MERGING FILE, MERGE CONFLICT IN EXAMPLE.TXT [FAILED]
+  119  git status 						--> both modified  : example.txt 
+  120  vi example.txt 						--> all open the code delete the all code
+  121  vi example.txt [HELLOW_ WORLD, new line of code] 	--> save it
+  122  git status 						-->
+  123  git add example.txt					-->
+  124  git commit -m "fix the Conflict"				-->
+  125  git log							--> see the output git master change/ siva branch change all is change 
+  126  git branch 	[THE TWO BRANCHES WILL BE SHOW THE GREEN CLOUR OUTPUT ]
+___________________________________________________________________________________________________________________________________________________________________________
+  127  git log 							-->
+  128  git log --oneline 					--> to display to commit history in the single line  
+  129  git show <commit ID>					--> to view the changes particular commit
+  130  git cat-file -p <commit ID> 8				--> will be show author, parent and tree, commiter
+  131  git cat-file -p <tree ID> 8				--> show the BLOB
+  132  git cat-file -p <blob ID> 8				--> show the code
+___________________________________________________________________________________________________________________________________________________________________________
+
+git reset and git revert are both used to undo changes in a Git repository, but they operate in fundamentally different ways and are suited for different scenarios:
+git reset
+git reset is used to move the branch pointer to a previous commit. It effectively rewrites history and can be used to discard commits, unstage files, or clean up the commit history. It has three main modes: 
+--soft: ~~~~~~~~~~~~~~~
+Moves the branch pointer to the specified commit, but leaves the changes in the staging area and working directory. This is useful for undoing a commit but keeping the changes for editing or recommitting.
+--mixed (default): ~~~~~~~~~~~~~~~~~~~~~
+Moves the branch pointer to the specified commit and unstages any changes, but keeps them in the working directory. This is useful for undoing a commit and cleaning up the staging area.
+--hard: ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Moves the branch pointer to the specified commit and discards all changes in the staging area and working directory. This is useful for completely reverting to a previous state, but it can result in data loss if not used carefully.
+
+
+  133  git log							-->
+  134  git reset --soft HEAD~1					--> one position back
+  135  git log 							--> unstage files OR recommitting.
+  136  ls -cat example.txt [intial content, some new content]   --> reset create the new rewritting
+  137  vi cat example.txt  [intial content, some new content + more content] --> save it
+  138  git add example.txt					-->
+  139  git commit -m "Final Modifying" 				-->
+  140  git log							-->
+  141  echo "god is greate" >> example.txt 			--> create some added file
+  142  git add example.txt & git commit -m "added some" -git log--> now create commit id also 
+
+  143  git reset --mixed HEAD~1					--> just before the stagging one step back file
+  144  git status -git add example.txt -git commit -m "last change" -git status [tree clean] -git log [commit will be changes]
+
+  145  git reset --hard HEAD~1 [NOTHING NO COMMIT,WORKING TREE CLEAN] --> Delete the commit step back
+
+
+  146  git restore <file name> 					--> to revert the changes
+  147  git restore --staged <filename>				--> to revert staged area ---> revert from stages
+  148  git reset --hard HEAD~					--> to delete commit
+  149  
+  150
+
+
+
+
+
+
+
+
+
+
+

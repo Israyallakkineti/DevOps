@@ -1,0 +1,250 @@
+							WHAT IS WATERFALL METHODOLOGY:--
+
+The Waterfall model is a traditional software development methodology that can be used in DevOps projects. It's a linear process that involves completing each phase before moving on to the next.
+							WHAT IS AGILE METHODOLOGY :---
+
+Agile methodology is a project management approach that involves breaking projects into smaller phases and working in cycles. It emphasizes collaboration, flexibility, and continuous improvement.
+							WHAT IS AWS DEVOPS :-----
+
+AWS DevOps combines Amazon Web Services (AWS) cloud services with DevOps practices. It helps businesses build and deliver products faster and more reliably. 
+Benefits of AWS DevOps :-
+
+Automation: Automates manual tasks like building, testing, and deploying code
+Scalability: Manage a single instance or scale to thousands of instances
+Monitoring: Track application and infrastructure performance
+Collaboration: Break down silos between development and operations teams
+Continuous integration and delivery (CI/CD): Automatically build, test, and deploy code changes.
+
+							WHAT IS DEVOPS :--------
+
+DevOps is a combination of development (Dev) and operations (Ops) that combines people, process, and technology to create better products. It's a cultural movement that emphasizes collaboration and automation.
+
+							WHAT IS JENKINS :-----
+
+Jenkins is a popular open-source automation tool that helps with continuous integration and continuous delivery (CI/CD) in DevOps. It automates the process of building, testing, and deploying software. 
+							How does Jenkins work:-----
+Jenkins executes jobs in response to events like new commits, branches, and pull requests. 
+It manages and controls multiple stages of the software delivery process, including build, documentation, testing, packaging, and static code analysis. 
+Jenkins pipelines are a collection of jobs that are connected in a specific order. 
+						Benefits of Jenkins:----
+ 
+Jenkins helps streamline the software development lifecycle.
+It improves the efficiency of CI/CD pipelines.
+It allows for seamless, ongoing development, testing, and deployment of new code.
+
+
+
+						SET UP THE JENKINS FOR INSTANCE :---
+
+
+launch instance -go to ec2 instances - name -tack Linux(or)ubuntu server but am tack Linux server -t2 micro -keypair -go to network settings edit click -security group name jenkins-devops-sg - desicription name jenkins-devops-sg -add security rule -1st add all traffic -source type custom -source 0.0.0.0/0 -Configure 25 -launch instance.
+
+A SMALL STEP USING METHOD - GO TO A NEW FOLDER CREATE AND THE KEYPAIR PASTE IT HERE -RIGHT CLICK LONG STAGE FILE GET A MORE OPTIONS CLICK IT AND USE GIT BASH CLICK IT NOW OPEN TERMINAL.
+
+					GIT BASH USING TERMINAL STEPS:----
+
+now gitbash open -chmod 400 "jenkinskey.pem" -ll -ssh -i "jenkinskey.pem" ec2-user@ec2-18-119-162-151.us-east-2.compute.amazonaws.com -yes -login for the ec2 user with login.
+
+sudo su - = root user
+hostnamectl set-hostname Jenkins -server name changed command [alaney undhi kaadha ayethey
+sudo su - = server name will be change
+whoami - root user
+hostname - Jenkins [ani vastundhi]
+pwd -where are you [root lo unav]
+cd / slash means root directory -ll sub directories is there ]
+cd /opt/ - it means optional create for the folder
+rm -rf aws/ - [if you have keep and delete no such a problem]
+
+
+							 INSTALLATION PROCESS FOR LINUX :-------
+
+yum install git,java, <xyz> -y WHAT IS YUM ? it's a package manager for amazon Linux server 
+
+SERCH FOR THE NEW WEBSITE IS (jenkins install in aws linux) -https://www.jenkins.io/doc/tutorials/tutorial-for-installing-jenkins-on-AWS/ -STEP BY STEP USING THIS WEBSITE -GO TO DOWNLOADING OPTION IN TERMINAL :---
+
+sudo yum update -y  			>>>>> software update
+
+sudo wget -O /etc/yum.repos.d/jenkins.repo \
+    https://pkg.jenkins.io/redhat-stable/jenkins.repo  	>>>> Add the Jenkins repo using the following command:
+
+sudo rpm --import https://pkg.jenkins.io/redhat-stable/jenkins.io-2023.key		>>> Import a key file from Jenkins-CI to enable installation from the package:
+
+sudo yum upgrade
+sudo dnf install java-17-amazon-corretto -y			>>> Install Java (Amazon Linux 2023)
+
+sudo yum install jenkins -y					>>> Install Jenkins
+
+sudo systemctl enable Jenkins					>>> Enable the Jenkins service to start at boot
+sudo systemctl start jenkins					>>> Start Jenkins as a service
+
+sudo systemctl status Jenkins	[ctrl +c ] 			>>> You can check the status of the Jenkins service
+
+journalctl -xe			[ctrl +c ]			>>> If you still encounter issues, you might want to check the system logs for more detailed error messages
+
+
+
+
+						Configuring Jenkins :---
+
+Connect to http://<your_server_public_DNS>:8080 from your browser. You will be able to access Jenkins through its management interface: 
+
+ec2-18-119-162-151.us-east-2.compute.amazonaws.com:8080		 [or] 		18.119.162.151:8080 [public IP/A:<port>].
+
+Jenkins :-- /var/lib/jenkins/secrets/initialAdminPassword    [copy]
+terminal :-- sudo cat /var/lib/jenkins/secrets/initialAdminPassword 	[paste]
+id come :-- 6db1a8b8b6a4478199b************f    	[copy paste it Jenkins password] -plugin install -get started the Jenkins user name and password.]]
+
+get started Jenkins :---- http://ec2-18-119-162-151.us-east-2.compute.amazonaws.com:8080/view/all/newJob
+
+terminal : sudo mount -o remount,size=4G /tmp/			> This should allow you to remount the /tmp directory with the specified size. If you encounter any further issues, feel free to reach out! -next
+sudo systemctl stop Jenkins	|	Jenkins lo build executor status dhagara oka error undey so ee 3cmds vaadi dhani poogotesaamu]
+sudo systemctl start Jenkins	|
+cd /var/lib/Jenkins/ 			>>> Jenkins path 
+
+					MULTIPLE USERS CREATE JENKINS ;---
+												
+multiple user can access for the Jenkins how is it :---go to Jenkins dashboard -manage Jenkins click it -security -users -create user -get started the Jenkins user name and password -logout Jenkins -same as user 3 also but how to login for the 3 users -http://ec2-18-119-162-151.us-east-2.compute.amazonaws.com:8080/ -sign in username and password. so this is sign in 3 or multiple users login for the Jenkins.
+
+how to delete users :-- manage Jenkins -security -users -delete 2,3 users.
+
+HOW TO USERS CAN ACCESS FOR THE SOME TASKS : 1. AUTHENTICATION AND AUTHORIZATION
+
+1. In Jenkins, "authentication" refers to the process of verifying a user's identity, essentially proving who they are, by checking their credentials against a security realm, which determines who can access the Jenkins environment and what groups they belong to; this is distinct from "authorization" which defines what actions a verified user is allowed to perform within Jenkins.
+
+HOW TO SET UP JENKINS USES SOME ONLY TASKS :-- AUTHENTICATION -Jenkins dashboard -manage Jenkins -security -security -Authentication -Disable “Keep me signed in” click it -APPLY.
+GO TO NEW CHROME ANOTHER E-MAIL -ec2-18-119-162-151.us-east-2.compute.amazonaws.com:8080 -LOGIN  -“Keep me signed in” -THERE IS NO LOOK IT.
+
+2. In Jenkins, "authorization" refers to the process of defining which actions a user or group is allowed to perform within the system, essentially controlling what a user can do based on their assigned permissions, like creating jobs, triggering builds, or managing configurations, which is managed through an authorization strategy within the security settings of Jenkins.
+
+A.Authorization matrix-based security is a system that controls who can access and perform actions in a system, such as Jenkins. It uses a table to define permissions for users and groups.
+ 
+AUTHORIZATION :-- Jenkins dashboard -manage Jenkins -security -security -matrix-based security- Authenticated Users -read permission ivalli and -add user israyal Lakkineti -administrator click and all click -because permission ivalli and same.
+add user -israyal2 - over all read option -job -build, create, read and workspace and another users all so use permission will be do permission .
+[israyal2 -dashboard -job2 -freestyle -ok -[access denied israyal configuration is not permission ]].
+[add user israyal3 -overall -read  and job- read permissions [now create job1, job2 and job3 there are 3 jobs have available [israyal2 and israyal3 is permission given below are use case.
+
+B. PROJECT-BASED AUTHORIZATION STRATEGY : The Role Strategy plugin is meant to be used from Jenkins to add a new role-based mechanism to manage users' permissions. Supported features. Creating global roles, such as admin, job creator, anonymous, etc., allowing to set Overall, Agent, Job, Run, View and SCM permissions on a global basis.
+
+PROJECT-BASED AUTHORIZATION STRATEGY : Jenkins dashboard -manage Jenkins -security -security -authorization -project-based authorization strategy click it -authenticated user -read click &
+add user -israyal Lakkineti[my Jenkins login name] -administrater click -apply & save.
+israyal Lakkineti -Jenkins dashboard -already created by the job1, job2 and job3 -job1 click -configuration -Enable project-based security click it -add user -israyal2 -job build, configure, delete and workspace and add user -israyal3 -credentials view and read apply & save.
+
+israyal2 is create only job1 because is only create for the job1 configuration
+
+role : Enables user authorization using a Role-Based strategy. Roles can be defined globally or for particular jobs or nodes selected by regular expressions.
+manage Jenkins -plugins -available plugins -search role -Role-based Authorization Strategy Version click -install - manage Jenkins -secutiry -security -Authorization -Role-Based strategy click it -save it.
+
+HOW TO CREATE ROLES : manage Jenkins -security -manage and assigned role click it -Role to add [devops student] -add the role -QA engineer -add the role -manager -add the role -testing 
+
+devops student : administer
+QA engineer : read, build and job -read
+manager :administer
+testing : read, build and configure 		apply & save.
+
+assign Role : add user israyal2 and israyal3
+israyal : admin and devops student
+israyal2 : testing
+israyal3 : QA engineer 					apply & save .
+
+
+							JENKINS CREDENTIALS :--------
+
+GIT CLONE FOR THE JENKINS CREDENTIALS : Jenkins credentials are secure pieces of information that allow Jenkins to access external applications and sites. Credentials can include usernames, passwords, API keys, and SSH keys.
+Jenkins dashboard -manage Jenkins -security -credentials -store scope credential, global -add credentials -[GitHub username is israyallakkineti@gmail.com and password ********] -id [github] -description [GitHub credentials] -create.
+
+NOTE : why use credential we store the password manager in the git username and password ex:-- check the credential:-- job1 -configure -source code management click -credential click.
+
+credential lo -kind - some options is there where is names username & password, certificates, GitHub app, ssh, secret file and secret text where this options are we use [credential provider] anni options nak vaadu kooni matramey kavalli 
+
+NOTE : credential provider -types -only selected -we have not all we need 2 names was username & password and ssh -save.
+now you can check the credential this 2 options below the name of the options.
+
+
+
+						WHAT IS JENKINS JOB :----
+
+A Jenkins job is a set of tasks that Jenkins performs automatically to build, test, and deploy applications. Jenkins jobs are also known as Jenkins projects. 
+						What are Jenkins jobs used for:---
+Compiling source code
+Running unit tests
+Running shell scripts
+Running Ansible roles on remote hosts
+Executing Terraform plays
+Deploying applications
+How can I configure Jenkins jobs? Trigger a job manually, Build it periodically, Start a build after another project completes, Poll a source code version control, and Build based on a web-hook.
+
+							 NEW JOB :----
+
+click on new item - enter item name is [job1] freestyle click [OK] - save. this is empty job created.
+how to check in terminal job was create or not -cd /var/lib/Jenkins this is path -ll -workspace are there -cd workspace -ll - is there create a job1.
+
+					System Configuration :---------!
+
+create job1,job2 and job3 empty jobs and create another user also and now going to manage Jenkins -system - explanation...
+
+
+
+				JENKINS INSTALL FOR THE TOMCAT STEP BY STEP EXPLANATION :-------
+
+Tomcat is an open-source web server and servlet container developed by the Apache Software Foundation. It is primarily used to serve Java applications. Specifically, it implements the Java Servlet and Java Server Pages (JSP) specifications, which are part of Java EE (Enterprise Edition). Tomcat allows developers to run Java-based web applications by providing a platform that supports the handling of HTTP requests and responses.
+
+In summary, Tomcat:
+
+1. **Serves Java Web Applications**: It executes Java Servlets (Java code that runs on a server) and JSPs (Java pages that generate dynamic content).
+2. **Servlet Container**: It acts as a container that manages the lifecycle of servlets.
+3. **Lightweight and Simple**: Compared to full Java EE application servers (like JBoss or Glassfish), Tomcat is lighter and often preferred for simpler, web-based Java applications.
+4. **Web Server**: While it's a web server, it specifically handles dynamic content generated by Java code.
+
+Tomcat is widely used in enterprise environments as a reliable, scalable option for running Java-based web applications.
+
+
+INSTALL FOR THE TOMCAT : SEARCH FOR THIS WEBSITE >>>>---https://tomcat.apache.org/download-90 -DOWNLOAD -RIGHT CLICK FOR THE TAR FILE THERE ARE COPY LINK AND PATEY IN YOUR JENKINS FILE :--
+
+weget https://dlcdn.apache.org/tomcat/tomcat-9/v9.0.102/bin/apache-tomcat-9.0.102.tar.gz -ll
+tar -xvf apache-tomcat-9.0.102.tar.gz			>> extract the application for the tomcat
+cd apache-tomcat-9.0.102.tar.gz 			>> change directory and tomcat architecture
+ll 							>> long list
+ll /bin -
+ll /conf -ll -vi server.xml 				>> change the port number because already 8080 port number with Jenkins survive for the port now change port.	[vi server.xml > go to connector change port number 8081].
+ll 
+vi tomcat-users.xml {dhini loopala unna script mootham delete cheyandi cheesaka na dhagara unna code use cheyandi} we can access for the username and password like be script .
+
+<?xml version='1.0' encoding='utf-8'?>
+<tomcat-users>
+  <role rolename="manager-gui"/>
+  <user username="tomcat" password="Tomcat" roles="manager-gui, manager-script, manager-status"/>
+</tomcat-users>
+				
+
+ll -cd .. -ll -cd webapps -ll -cd manager -ll -cd META-INF -ll -vi context.xml [valve lo allow dhagara dhani lo unna chinna script thisesi ( ".*" /> )] wq! save.
+
+ll - cd bin -ll -./startup.sh					>> start the tomcat
+
+18.119.162.151:8081 -now start the tomcat and use the tomcat successfully -go to manager app click -username password ivandi -open the tomcat application is open 	[Jenkins lo pom.xml aney file manam use cheesam kadha and alagey Jenkins lo mana application download ayendhi kaadha dhaney pom.xml ani antaru ] so manam ipudu aa Jenkins lo ekkada untaadhi go to workspace -target - download own file for the Jenkins [ipudu adhie mana file manager lo dow ayundhi]
+
+tomcat lo aa file ela upload cheyalli adhie na lap lo undhi kabati dhaani nen deploy cheyalli -WAR file to deploy -choose file click and war.file deploy cheyandi.-if you check the where deploy you application -ll -cd webapps -ll 
+
+MANUALLY DEPLOY FOR THE JENKINS BYT NOT SURE IN THE MANUALLY THE NAME WAS ( CI ): is there deploy your application this is manually deploy for the Jenkins. [if you not file is there this file duplicate file will be use it link is https://tomcat.apache.org/tomcat-7.0-doc/appdev/sample/] here click and lab sample file is download and deploy for the file.BUT
+
+DIRECT JENKINS IS DEPLOYEMNT TO DO AND JENKINS IS GITHUB CLONE TO DO JENKINS IS BUILD AND JENKINS IS DEPLOY FOR THE TOMCAT, THIS IS (CD) : go to jenkins dashboard -manage jenkins -plugins -available plugin -search deploy to container select -install -job1 -configure -source code management lo -git URL -branches to build [main] -build step lo execute shell lo -mvn clean package -post build actions -add post build actions - deploy war/ear to a container [click] -WAR/EAR file name is [**/*war] -context path name [Israyal] -add container click is options bellow -tomcat 9x remote -credentials add -jenkins -username [tomcat] -password [Tomcat] -id - israyal-tomcat -discription israyal-tomcat -add -tomcat URL -http://18.119.162.151:8081/ -apply & save. build >>>>.
+
+
+oka vella devloper chesina code lo manam build cheesaka em ayeena changes jarigithey manam em cheyalli antey simple ga -jenkins looke velli -build triggers looke ppoye -poll SCM click -* * * * * save. automatically job build avuthundhi  dhini (CD) antaam.
+
+code build ayeeendhi ----> maven valla
+code deploy ayendhi -tomcat dhwara now public access through the application is the name continues integration continues deployment....
+
+
+
+
+								JENKINS-PROJECT:--
+
+
+
+
+
+
+
+
+
+
